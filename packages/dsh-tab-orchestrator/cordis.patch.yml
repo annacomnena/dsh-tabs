@@ -1,0 +1,61 @@
+# @local/dsh-tab-orchestrator bundle patch: inserted over the profile root after the
+# base and web-app bundles. Because this package declares dsh.bundle.patch, `dsh plugin`
+# auto-appends it to dsh.profile.bundles and this layer is applied for every boot.
+#
+# This bundle mounts the plugin as distinct rows so per-row config (and the ability to
+# disable a surface without the whole bundle) matches how dsh-base addresses its plugins.
+# Row order carries no load semantics; activation is service-availability driven.
+
+- insert:
+    # The core plugin: registers the role_subagent tool, the role/workflow skills, and
+    # the provenance/usage/notify services.
+    - id: tab-orchestrator
+      name: '@local/dsh-tab-orchestrator'
+      config:
+        # Per-role default model ref (provider/model). Empty string = let the harness
+        # / agent-default-model pick. Short aliases expand via the model catalog.
+        models:
+          searcher: ''
+          planner: ''
+          plan-reviewer: ''
+          implementer: ''
+          code-reviewer: ''
+          consultant: ''
+        # Retryable-failure fallback chain per role. On USAGE_CAP the main agent is told
+        # to switch the session model instead of retrying the same model.
+        fallbackModels:
+          searcher: []
+          planner: []
+          plan-reviewer: []
+          implementer: []
+          code-reviewer: []
+          consultant: []
+        # Cosmetic per-role label shown in tool calls and command output.
+        labels:
+          searcher: 'searcher'
+          planner: 'planner'
+          plan-reviewer: 'plan-reviewer'
+          implementer: 'implementer'
+          code-reviewer: 'code-reviewer'
+          consultant: 'consultant'
+        # Wiki doc-system is opt-in (consumes search/Wiki-verification model credit).
+        # Enable in Settings (tab-orchestrator.wikiEnabled) only when you have sufficient
+        # credit for those models. Default: false.
+        wikiEnabled: false
+        notifications: true
+
+    # Native CodeGraph MCP servers (optional). Mounts @deepseek-ai/dsh-mcp-client for each
+    # entry; DSH spawns/reconnects `codegraph serve --mcp --path <projectPath>` and registers
+    # its tools as mcp__<serverName>__* (e.g. mcp__codegraph__codegraph_search).
+    #
+    # Requires: npm i -g @colbymchenry/codegraph  and  cd <projectPath> && codegraph init
+    #
+    # Each entry is ONE fixed project. For "follow the agent's cwd" queries keep the adaptive
+    # codegraph_* tools (set codegraphEnabled: true above) — it's fine to run both.
+    #
+    # mcpServers:
+    #   - serverName: codegraph            # unique, [A-Za-z0-9_-]{1,32}
+    #     projectPath: C:/path/to/project  # absolute dir, already codegraph init-ed
+    #     # command: codegraph             # default
+    #     # toolCallTimeoutMs: 20000
+    #     failOnStartupError: false        # true aborts boot if the MCP server won't start

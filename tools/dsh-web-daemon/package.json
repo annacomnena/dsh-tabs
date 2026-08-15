@@ -1,0 +1,31 @@
+{
+  "name": "dsh-web-daemon",
+  "version": "1.0.0",
+  "description": "Standalone Node daemon that hosts & auto-restarts the DeepSeek Harness `dsh web` process.",
+  "private": true,
+  "type": "commonjs",
+  "bin": {
+    "dsh-web-daemon": "./cli.js"
+  },
+  "main": "./index.js",
+  "files": [
+    "index.js",
+    "cli.js",
+    "lib/**/*.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node cli.js start",
+    "smoke": "node cli.js status"
+  },
+  "keywords": [
+    "dsh",
+    "daemon",
+    "web",
+    "deepseek-harness"
+  ],
+  "license": "MIT"
+}

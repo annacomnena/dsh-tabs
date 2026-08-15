@@ -1,0 +1,43 @@
+# ---- Node / dependencies ----
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# ---- DSH runtime data (never commit) ----
+.dsh/
+# Plugin runtime state written under DSH_HOME is outside the repo, but guard local copies too.
+**/tab-orchestrator/
+
+# ---- dsh-web-daemon runtime artifacts ----
+tools/dsh-web-daemon/*.pid
+tools/dsh-web-daemon/*.lock
+tools/dsh-web-daemon/*.log
+tools/dsh-web-daemon/web-stdout.log
+tools/dsh-web-daemon/web-stderr.log
+
+# ---- Build / generated output ----
+# Compiled server output for the plugin (regenerable via `tsc`) is not committed.
+packages/dsh-tab-orchestrator/lib/
+**/dist/
+**/build/
+# The hand-written CLIENT bundle is source-controlled and committed (do NOT ignore it).
+
+# ---- Local-only scratch ----
+plans/tmp*
+*.tmp
+*tmp*
+
+# ---- Logs ----
+*.log
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# ---- CodeGraph (local index, regenerated) ----
+.codegraph/
